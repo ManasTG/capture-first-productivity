@@ -35,6 +35,7 @@ cmake --build .
 
 ### 5. Combined
 ```bash
+cd build
 cmake --build . && ./cpf
 ``` 
 

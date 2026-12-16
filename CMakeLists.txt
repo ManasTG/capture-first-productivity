@@ -14,6 +14,8 @@ qt_standard_project_setup(REQUIRES 6.10)
 
 qt_add_executable(cpf
     src/app/main.cpp
+    src/app/todoBackend.h
+    src/app/todoBackend.cpp
 )
 
 qt_add_qml_module(cpf

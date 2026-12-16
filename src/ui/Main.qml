@@ -7,7 +7,7 @@ ApplicationWindow {
 
     title: "Todo App"
 
-    // Stores data
+    // Model stores data
     ListModel {
         id: todoModel
     }
@@ -20,6 +20,11 @@ ApplicationWindow {
             text: "Todo App"
             anchors.horizontalCenter: parent.horizontalCenter
         }
+
+        /*Button {
+            text: "Hello!"
+            anchors.horizontalCenter: parent.horizontalCenter
+        }*/
 
         // Divider Line
         Rectangle {
@@ -47,18 +52,19 @@ ApplicationWindow {
             TextField {
                 anchors.centerIn: parent
                 id: inputBox
-                text: "Input"
+                placeholderText: "Input"
+                text: ""
                 cursorVisible: false
                 visible: false
 
                 onAccepted: {
-                    visible = false
-                    text = ""
-
                     todoModel.append({
                         task: text,
                         completed: false
                     })
+                    visible = false
+                    placeholderText: "Input"
+                    text = ""
                 }
             }
         }
